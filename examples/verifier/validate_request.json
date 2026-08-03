@@ -1,0 +1,92 @@
+{
+  "api_version": "1.2",
+  "semantic_profile": "theory_tight",
+  "topology": {
+    "links": [
+      {
+        "link_id": "A-B",
+        "source": "A",
+        "destination": "B",
+        "link_rate_bps": 1000000000,
+        "processing_overhead_s": 0.0,
+        "max_packet_bits": 12240,
+        "queues": [
+          {
+            "queue_id": "high",
+            "priority": 0,
+            "delay_budget_s": 0.0005,
+            "buffer_bits": 776000
+          },
+          {
+            "queue_id": "medium",
+            "priority": 1,
+            "delay_budget_s": 0.001,
+            "buffer_bits": 776000
+          },
+          {
+            "queue_id": "low",
+            "priority": 2,
+            "delay_budget_s": 0.002,
+            "buffer_bits": 776000
+          }
+        ]
+      },
+      {
+        "link_id": "B-C",
+        "source": "B",
+        "destination": "C",
+        "link_rate_bps": 1000000000,
+        "processing_overhead_s": 0.0,
+        "max_packet_bits": 12240,
+        "queues": [
+          {
+            "queue_id": "high",
+            "priority": 0,
+            "delay_budget_s": 0.0005,
+            "buffer_bits": 776000
+          },
+          {
+            "queue_id": "medium",
+            "priority": 1,
+            "delay_budget_s": 0.001,
+            "buffer_bits": 776000
+          },
+          {
+            "queue_id": "low",
+            "priority": 2,
+            "delay_budget_s": 0.002,
+            "buffer_bits": 776000
+          }
+        ]
+      }
+    ]
+  },
+  "request": {
+    "request_id": "example-1",
+    "state": {
+      "queue_traffic": []
+    },
+    "flow": {
+      "flow_id": "flow-1",
+      "source": "A",
+      "destination": "C",
+      "arrival": {
+        "rate_bps": 100000000,
+        "burst_bits": 24000
+      },
+      "deadline_s": 0.003
+    },
+    "path": {
+      "hops": [
+        {
+          "link_id": "A-B",
+          "priority": 1
+        },
+        {
+          "link_id": "B-C",
+          "priority": 1
+        }
+      ]
+    }
+  }
+}
